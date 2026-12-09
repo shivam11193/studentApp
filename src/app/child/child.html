@@ -1,0 +1,19 @@
+<!-- <h2>I am child component</h2>
+
+{{ username }}
+
+<h3>UserList</h3> -->
+
+Student name is : <strong>{{ name }}</strong>
+
+<h3>Child to Parent</h3>
+<button (click)="sendMessage()">Send Message</button>
+
+<h2 style="padding: 10px">
+  {{ userList }}
+
+  <button (click)="whichUser(userList)">Select</button> &nbsp;
+  <button (click)="delete(userList)">Delete</button>
+
+  <button (click)="showMsg()">get</button>
+</h2>

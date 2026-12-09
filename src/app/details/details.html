@@ -1,0 +1,194 @@
+<div class="details-container">
+  <div class="col">
+    <div class="details-header">
+      <h2>Student Details</h2>
+    </div>
+
+    <div class="details-card">
+      <div class="detail-row">
+        <label>Name</label>
+        <!-- <span>{{ details.name }}</span> -->
+      </div>
+
+      <div class="detail-row">
+        <label>Country</label>
+        <!-- <span>{{ details.country.name }}</span> -->
+      </div>
+
+      <div class="detail-row">
+        <label>Hobbies</label>
+        <!-- <span>
+        @for (hobby of details.hobbies; track $index) {
+          {{ hobby.name }},
+        }
+      </span> -->
+        <span>
+          <!-- {{ getHobby(details.hobbies) }} -->
+        </span>
+      </div>
+
+      <div class="detail-row">
+        <label>Gender</label>
+        <!-- <span>{{ getGender(details.gender) }}</span> -->
+      </div>
+
+      <div class="detail-row">
+        <label>Date of Birth</label>
+        <!-- <span>
+        {{ details?.DOB?.date }}
+
+        {{ details?.DOB?.time }}</span
+      > -->
+      </div>
+
+      <div class="detail-row">
+        <label>Skills</label>
+        <span>Angular, HTML, CSS, TypeScript</span>
+      </div>
+
+      <div class="detail-row">
+        <label>Accept</label>
+        <!-- <span class="active">{{ details.accept ? 'Yes' : 'No' }}</span> -->
+      </div>
+    </div>
+
+    <div class="action-buttons">
+      <button>Edit</button>
+      <button routerLink="/library">Back</button>
+    </div>
+    <!-- <form [formGroup]="form">
+      <cats-ui-single-select
+        formControlName="state"
+        [optionList]="states"
+        optionLabel="name"
+        optionValue="id"
+        placeholder="Select State"
+      >
+      </cats-ui-single-select>
+
+      <br /><br />
+      <cats-ui-single-select
+        formControlName="city"
+        [optionList]="filteredCities"
+        optionLabel="name"
+        optionValue="id"
+        placeholder="Select City"
+      >
+      </cats-ui-single-select>
+
+      <br /><br />
+
+      <button type="button" class="cats-btn primary-btn" (click)="submit()">Save</button>
+    </form> -->
+  </div>
+  <div class="col">
+    <h2>Form Array Example</h2>
+
+    <form class="empForm" [formGroup]="employeeForm" (ngSubmit)="submitForm()">
+      <div class="sm-y-8">
+        <label>Name</label>
+        <input type="text" formControlName="name" />
+        @if (employeeForm.get('name')?.touched && employeeForm.get('name')?.hasError) {
+          @if (employeeForm.get('name')?.errors?.['required']) {
+            <small>Name is Required</small>
+          }
+          @if (employeeForm.get('name')?.errors?.['pattern']) {
+            <small>Only text is allowed</small>
+          }
+        }
+      </div>
+
+      <div class="sm-y-8">
+        <label>Email</label>
+        <input type="email" formControlName="email" />
+        @if (employeeForm.get('email')?.touched && employeeForm.get('email')) {
+          @if (employeeForm.get('email')?.errors?.['required']) {
+            <small>Email is Required</small>
+          }
+          @if (employeeForm.get('email')?.errors?.['email']) {
+            <small>Enter valid email</small>
+          }
+        }
+      </div>
+
+      <h3>Skills</h3>
+      <div formArrayName="skills" class="formSkil">
+        @for (skill of skills.controls; track skill; let i = $index) {
+          <div class="sm-y-2">
+            <input type="text" [formControlName]="$index" placeholder="Enter skill" />
+            @if (skills.at($index).touched && skills.at($index).hasError('required')) {
+              <small>Skills is required</small>
+            }
+            <button type="button" (click)="removeSkill($index)">Remove</button>
+          </div>
+        }
+      </div>
+
+      <button type="button" class="sm-t-4 cats-btn secondary-btn small" (click)="addSkill()">
+        + Add Skill
+      </button>
+
+      <div class="d-flex sm-t-12">
+        <button class="cats-btn primary-btn" type="submit">
+          {{ editIndex !== null ? 'Update' : 'Submit' }}
+        </button>
+        <button class="cats-btn secondary-btn" (click)="clear()">Clear</button>
+      </div>
+    </form>
+
+    @if (employees.length > 0) {
+      <table class="emp_table">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Skills</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of employees; track $index) {
+            <tr>
+              <td>{{ item.name }}</td>
+              <td>{{ item.email }}</td>
+              <!-- <td>{{ item.skills }}</td> -->
+              <td>{{ item.skills.join(', ') }}</td>
+              <td>
+                <button class="sm-x-8" (click)="onEdit(item, $index)">Edit</button>
+                <button (click)="deleteEmp($index)">Delete</button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    }
+    <!-- type and show value -->
+    <h4 class="sp-t-2">Type and show value</h4>
+    <input #inputValue type="text" placeholder="Enter message" />
+
+    <button (click)="addMessage(inputValue.value); inputValue.value = ''">Add</button>
+
+    <ul>
+      @for (message of messages; track $index) {
+        <li>{{ $index + 1 }} - {{ message }}</li>
+      }
+    </ul>
+
+    <!-- Event binding with Data -->
+    <h4>Event binding with Data</h4>
+    <input type="text" (change)="onNameChange($event)" />
+    value is {{ name }}
+
+    <h4>Two way binding</h4>
+    <input type="text" [(ngModel)]="stuName" />
+    <p>{{ stuName }}</p>
+    <br /><br /><br /><br />
+
+    <h2>Computed and Effects</h2>
+    <p>Price: {{ price() }}</p>
+    <p>Quantity: {{ quantity() }}</p>
+    <p>Total: {{ total() }}</p>
+
+    <button (click)="increaseQuantity()" class="cats_btn">Increase +</button>
+  </div>
+</div>

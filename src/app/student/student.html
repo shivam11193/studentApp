@@ -1,0 +1,351 @@
+<div class="container">
+  <!-- ================= Registration Form ================= -->
+
+  <div class="form-card">
+    <div class="card-header">
+      <h2>Registration Form</h2>
+      <p>Fill in the student details below</p>
+    </div>
+
+    <form [formGroup]="studentForm" (ngSubmit)="createEditStudent()">
+      <div class="row">
+        <div class="form-group">
+          <label>
+            Name
+            <span>*</span>
+          </label>
+          <input type="text" placeholder="Enter Name" formControlName="name" />
+          @if (studentForm.get('name')?.touched && studentForm.get('name')?.invalid) {
+            @if (studentForm.get('name')?.errors?.['required']) {
+              <small>Name is required</small>
+            }
+            @if (studentForm.get('name')?.errors?.['pattern']) {
+              <small>Only text is allowed</small>
+            }
+          }
+        </div>
+        <div class="form-group">
+          <label>
+            Age
+            <span>*</span>
+          </label>
+          <input type="number" placeholder="Enter Age" formControlName="age" />
+          @if (studentForm.get('age')?.touched && studentForm.get('age')?.invalid) {
+            @if (studentForm.get('age')?.errors?.['required']) {
+              <small>Age is required</small>
+            }
+            @if (studentForm.get('age')?.errors?.['pattern']) {
+              <small>Only numbers are allowed</small>
+            }
+            @if (studentForm.get('age')?.errors?.['min']) {
+              <small>Minimum age should be 12</small>
+            }
+            @if (studentForm.get('age')?.errors?.['max']) {
+              <small>Maximum age should be 60</small>
+            }
+          }
+        </div>
+        <div class="form-group full-width">
+          <label>
+            Email
+            <span>*</span>
+          </label>
+          <input type="email" placeholder="Enter Email" formControlName="email" />
+          @if (studentForm.get('email')?.touched && studentForm.get('email')?.invalid) {
+            @if (studentForm.get('email')?.errors?.['required']) {
+              <small>Email is required</small>
+            }
+            @if (studentForm.get('email')?.errors?.['email']) {
+              <small>Please enter a valid email</small>
+            }
+          }
+        </div>
+      </div>
+      <div class="row">
+        <div class="form-group">
+          <label>
+            Gender
+            <span>*</span>
+          </label>
+          <div class="radio-group">
+            <label class="radio-option">
+              <input type="radio" value="Male" formControlName="gender" />
+              Male
+            </label>
+            <label class="radio-option">
+              <input type="radio" value="Female" formControlName="gender" />
+              Female
+            </label>
+          </div>
+          @if (studentForm.get('gender')?.touched && studentForm.get('gender')?.invalid) {
+            @if (studentForm.get('gender')?.errors?.['required']) {
+              <small>Gender is required</small>
+            }
+          }
+        </div>
+        <div class="form-group">
+          <label>
+            Qualification
+            <span>*</span>
+          </label>
+          <select formControlName="qualification">
+            <option value="">Select Qualification</option>
+            <option value="BCA">BCA</option>
+            <option value="MCA">MCA</option>
+            <option value="B.Tech">B.Tech</option>
+          </select>
+          @if (
+            studentForm.get('qualification')?.touched && studentForm.get('qualification')?.invalid
+          ) {
+            @if (studentForm.get('qualification')?.errors?.['required']) {
+              <small>Qualification is required</small>
+            }
+          }
+        </div>
+        <div class="form-group">
+          <label>Mobile<span>*</span></label>
+          <div class="mobile">
+            <input
+              type="text"
+              maxlength="10"
+              placeholder="Enter Mobile No."
+              formControlName="mobile"
+            />
+          </div>
+
+          @if (studentForm.get('mobile')?.touched && studentForm.get('mobile')?.invalid) {
+            @if (studentForm.get('mobile')?.errors?.['required']) {
+              <small>Mobile number is required</small>
+            }
+            @if (studentForm.get('mobile')?.errors?.['pattern']) {
+              <small>Only numbers are allowed</small>
+            }
+            @if (
+              studentForm.get('mobile')?.errors?.['minlength'] ||
+              studentForm.get('mobile')?.errors?.['maxlength']
+            ) {
+              <small>Should be 10 Digits</small>
+            }
+          }
+        </div>
+
+        <!-- To show error and validation -->
+        <pre>{{ studentForm.get('mobile')?.errors | json }}</pre>
+      </div>
+
+      <div class="row">
+        <div class="form-group">
+          <label>
+            Skills
+            <span>*</span>
+          </label>
+          <div class="checkbox-group">
+            <label class="checkbox-option">
+              <input type="checkbox" value="HTML" formControlName="skills" />
+              HTML
+            </label>
+            <label class="checkbox-option">
+              <input type="checkbox" value="CSS" formControlName="skills" />
+              CSS
+            </label>
+            <label class="checkbox-option">
+              <input type="checkbox" value="JavaScript" formControlName="skills" />
+              JavaScript
+            </label>
+          </div>
+          @if (studentForm.get('skills')?.touched && studentForm.get('skills')?.invalid) {
+            @if (studentForm.get('skills')?.errors?.['required']) {
+              <small>At least one skill is required</small>
+            }
+          }
+        </div>
+        <div class="form-group" formArrayName="multiMobile">
+          <label>Multiple Mobile<span>*</span></label>
+          @for (mobile of multiMobile.controls; track $index) {
+            <div class="mobile">
+              <input
+                type="text"
+                maxlength="10"
+                placeholder="Enter Mobile No."
+                [formControlName]="$index"
+              />
+              <button type="button" (click)="removeMobile($index)" class="small delete cats-btn">
+                Delete
+              </button>
+            </div>
+            @if (mobile.touched && mobile.invalid) {
+              @if (mobile.errors?.['required']) {
+                <small>Mobile number is required</small>
+              }
+
+              @if (mobile.errors?.['pattern']) {
+                <small>Enter a valid 10-digit mobile number</small>
+              }
+
+              @if (mobile.errors?.['minlength']) {
+                <small>Minimum 10 digits required</small>
+              }
+
+              @if (mobile.errors?.['maxlength']) {
+                <small>Maximum 10 digits allowed</small>
+              }
+            }
+          }
+          <button type="button" (click)="addMobile()" class="cats-btn primary-btn">Add more</button>
+        </div>
+      </div>
+
+      <div class="address-box" formArrayName="addresses">
+        <h3>Address Details</h3>
+
+        <!-- Using form Array -->
+        @for (address of addresses.controls; track $index) {
+          <div class="row" [formGroupName]="$index">
+            <div class="form-group">
+              <label>
+                Address Line 1
+                <span>*</span>
+              </label>
+              <textarea
+                rows="3"
+                placeholder="Enter Full Address"
+                formControlName="address"
+                [ngClass]="{
+                  red: studentForm.get('address')?.touched && studentForm.get('address')?.invalid,
+                }"
+              >
+              </textarea>
+              @if (address.get('address')?.touched && address.get('address')?.invalid) {
+                <small> Address is required </small>
+              }
+            </div>
+            <div class="form-group">
+              <label>
+                City
+                <span>*</span>
+              </label>
+              <input type="text" placeholder="Enter City" formControlName="city" />
+              @if (address.get('city')?.touched && address.get('city')?.invalid) {
+                @if (address.get('city')?.errors?.['required']) {
+                  <small>City is required</small>
+                }
+                @if (address.get('city')?.errors?.['pattern']) {
+                  <small>Only text is allowed</small>
+                }
+              }
+            </div>
+            <div class="form-group">
+              <label>
+                Pin Code
+                <span>*</span>
+              </label>
+              <input type="text" maxlength="6" placeholder="Enter Pin Code" formControlName="pin" />
+              @if (address.get('pin')?.touched && address.get('pin')?.invalid) {
+                @if (address.get('pin')?.errors?.['required']) {
+                  <small>Pin is required</small>
+                }
+                @if (address.get('pin')?.errors?.['pattern']) {
+                  <small>Only text is allowed</small>
+                }
+              }
+            </div>
+            <div
+              class="form-group justify-content-between"
+              style="display: flex; gap: 10px; margin-top: 35px"
+            >
+              <button
+                type="button"
+                (click)="removeAddress($index)"
+                class="cats-btn cats-badge-wrapper red rounded small"
+              >
+                Delete Address
+              </button>
+            </div>
+          </div>
+        }
+        <button (click)="addAddress()" type="button" class="cats-btn primary-btn small">
+          Add more Address
+        </button>
+      </div>
+      <div class="agree">
+        <input type="checkbox" formControlName="agree" />
+        <label> I Agree to Terms & Conditions </label>
+      </div>
+      @if (studentForm.get('agree')?.touched && studentForm.get('agree')?.invalid) {
+        <small> You must agree to the terms </small>
+      }
+      <div class="button-group">
+        <button class="btn submit-btn" type="submit" [disabled]="studentForm.invalid">
+          {{ isEdit ? 'Update Student' : 'Submit Student' }}
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <!-- ================= Student Table ================= -->
+  <div class="table-card">
+    <div class="card-header">
+      <h2>Registration Details</h2>
+      <p>Student Records</p>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Age</th>
+          <th>Email</th>
+          <th>Gender</th>
+          <th>Qualification</th>
+          <th>skills</th>
+          <th>Mobile</th>
+          <th>Multi Mobile</th>
+          <th>Address Details</th>
+          <!-- <th>Address Line 1</th>
+          <th>City</th>
+          <th>Pin Code</th> -->
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (item of students; track $index; let i = $index) {
+          <tr>
+            <td>{{ i + 1 }}</td>
+            <td>{{ item.name }}</td>
+            <td>{{ item.age }}</td>
+            <td>{{ item.email }}</td>
+            <td>{{ item.gender }}</td>
+            <td>{{ item.qualification }}</td>
+            <td>{{ item.skills }}</td>
+            <td>{{ item.mobile }}</td>
+            <!-- <td>
+              @for (mobile of item.multiMobile; track $index) {
+                <div>{{ mobile }}</div>
+              }
+            </td> -->
+            <td>{{ item.multiMobile.join(',') }}</td>
+            <!-- <td>{{ item.address }}</td>
+            <td>{{ item.city }}</td>
+            <td>{{ item.pin }}</td> -->
+            <td>
+              @for (address of item.addresses; track $index) {
+                <div
+                  style="margin-bottom: 5px; border-bottom: 1px dashed #eee; padding-bottom: 5px"
+                >
+                  {{ address.address }}<br />{{ address.city }} - {{ address.pin }}
+                </div>
+              }
+            </td>
+
+            <td class="action-column">
+              <button class="edit" (click)="editStudent(item)">Edit</button>
+              <button class="delete" (click)="deleteStudent(i)">Delete</button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- <app-libray-form abcd="sjdsjhdjs"></app-libray-form> -->

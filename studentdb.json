@@ -1,0 +1,718 @@
+{
+  "students": [
+    {
+      "id": 1,
+      "name": "name 11",
+      "country": {
+        "id": 1,
+        "name": "India",
+        "disable": false
+      },
+      "hobbies": [
+        {
+          "id": 1,
+          "name": "Cricket",
+          "disable": false,
+          "isSelected": true
+        },
+        {
+          "id": 2,
+          "name": "Badminton",
+          "disable": false,
+          "isSelected": true
+        },
+        {
+          "id": 3,
+          "name": "Table Tenis",
+          "disable": false,
+          "isSelected": true
+        },
+        {
+          "id": 4,
+          "name": "Football",
+          "disable": false,
+          "isSelected": true
+        }
+      ],
+      "DOB": {
+        "date": "08/03/2026",
+        "time": "01:00 AM",
+        "meridiem": "AM"
+      },
+      "gender": 1,
+      "skills": [
+        {
+          "id": "101",
+          "name": "HTML",
+          "disable": false,
+          "checked": true
+        },
+        {
+          "id": "102",
+          "name": "SCSS",
+          "disable": false,
+          "checked": false
+        },
+        {
+          "id": "103",
+          "name": "Angular",
+          "disable": false,
+          "checked": false
+        }
+      ],
+      "accept": true
+    },
+    {
+      "id": 2,
+      "name": "name 222",
+      "country": {
+        "id": 1,
+        "name": "India",
+        "disable": false
+      },
+      "hobbies": [
+        {
+          "id": 1,
+          "name": "Cricket",
+          "disable": false,
+          "isSelected": true
+        }
+      ],
+      "DOB": {
+        "date": "08/04/2026",
+        "time": "02:00 AM",
+        "meridiem": "AM"
+      },
+      "gender": 2,
+      "skills": [
+        {
+          "id": "101",
+          "name": "HTML",
+          "disable": false,
+          "checked": true
+        },
+        {
+          "id": "102",
+          "name": "SCSS",
+          "disable": false,
+          "checked": true
+        },
+        {
+          "id": "103",
+          "name": "Angular",
+          "disable": false,
+          "checked": false
+        }
+      ],
+      "accept": true
+    },
+    {
+      "name": "name 3",
+      "country": {
+        "id": 1,
+        "name": "India",
+        "disable": false
+      },
+      "hobbies": [
+        {
+          "id": 2,
+          "name": "Badminton",
+          "disable": false,
+          "isSelected": true
+        }
+      ],
+      "DOB": {
+        "date": "08/04/2026",
+        "time": "02:00 AM",
+        "meridiem": "AM"
+      },
+      "gender": 2,
+      "skills": [
+        {
+          "id": "101",
+          "name": "HTML",
+          "disable": false,
+          "checked": false
+        },
+        {
+          "id": "102",
+          "name": "SCSS",
+          "disable": false,
+          "checked": true
+        },
+        {
+          "id": "103",
+          "name": "Angular",
+          "disable": false,
+          "checked": false
+        }
+      ],
+      "accept": false,
+      "id": 3
+    },
+    {
+      "name": "name 5",
+      "country": {
+        "id": 1,
+        "name": "India",
+        "disable": false
+      },
+      "hobbies": [
+        {
+          "id": 4,
+          "name": "Football",
+          "disable": false,
+          "isSelected": true
+        }
+      ],
+      "DOB": {
+        "date": "08/04/2026",
+        "time": "02:00 AM",
+        "meridiem": "AM"
+      },
+      "gender": 2,
+      "skills": [
+        {
+          "id": "101",
+          "name": "HTML",
+          "disable": false,
+          "checked": false
+        },
+        {
+          "id": "102",
+          "name": "SCSS",
+          "disable": false,
+          "checked": false
+        },
+        {
+          "id": "103",
+          "name": "Angular",
+          "disable": false,
+          "checked": true
+        }
+      ],
+      "accept": false,
+      "id": 5
+    },
+    {
+      "name": "name 7",
+      "country": {
+        "id": 1,
+        "name": "India",
+        "disable": false
+      },
+      "hobbies": [
+        {
+          "id": 1,
+          "name": "Cricket",
+          "disable": false,
+          "isSelected": true
+        }
+      ],
+      "DOB": {
+        "date": "08/04/2026",
+        "time": "02:00 AM",
+        "meridiem": "AM"
+      },
+      "gender": 2,
+      "skills": [
+        {
+          "id": "101",
+          "name": "HTML",
+          "disable": false,
+          "checked": true
+        },
+        {
+          "id": "102",
+          "name": "SCSS",
+          "disable": false,
+          "checked": true
+        },
+        {
+          "id": "103",
+          "name": "Angular",
+          "disable": false,
+          "checked": false
+        }
+      ],
+      "accept": false,
+      "id": 7
+    },
+    {
+      "name": "name 8",
+      "country": {
+        "id": 1,
+        "name": "India",
+        "disable": false
+      },
+      "hobbies": [
+        {
+          "id": 3,
+          "name": "Table Tenis",
+          "disable": false,
+          "isSelected": true
+        }
+      ],
+      "DOB": {
+        "date": "08/04/2026",
+        "time": "02:00 AM",
+        "meridiem": "AM"
+      },
+      "gender": 2,
+      "skills": [
+        {
+          "id": "101",
+          "name": "HTML",
+          "disable": false,
+          "checked": false
+        },
+        {
+          "id": "102",
+          "name": "SCSS",
+          "disable": false,
+          "checked": true
+        },
+        {
+          "id": "103",
+          "name": "Angular",
+          "disable": false,
+          "checked": false
+        }
+      ],
+      "accept": true,
+      "id": 8
+    },
+    {
+      "name": "anita",
+      "country": {
+        "id": 2,
+        "name": "South Africa",
+        "disable": false
+      },
+      "hobbies": [
+        {
+          "id": 2,
+          "name": "Badminton",
+          "disable": false,
+          "isSelected": true
+        },
+        {
+          "id": 4,
+          "name": "Football",
+          "disable": false,
+          "isSelected": true
+        }
+      ],
+      "DOB": {
+        "date": "08/02/2026",
+        "time": "08:00 PM",
+        "meridiem": "PM"
+      },
+      "gender": 2,
+      "skills": [
+        {
+          "id": "101",
+          "name": "HTML",
+          "disable": false,
+          "checked": false
+        },
+        {
+          "id": "102",
+          "name": "SCSS",
+          "disable": false,
+          "checked": true
+        },
+        {
+          "id": "103",
+          "name": "Angular",
+          "disable": false,
+          "checked": false
+        }
+      ],
+      "accept": false,
+      "id": 9
+    },
+    {
+      "name": "Alice",
+      "country": {
+        "id": 2,
+        "name": "South Africa",
+        "disable": false
+      },
+      "hobbies": [
+        {
+          "id": 4,
+          "name": "Football",
+          "disable": false,
+          "isSelected": true
+        }
+      ],
+      "DOB": {
+        "date": "08/02/2026",
+        "time": "10:01 AM",
+        "meridiem": "AM"
+      },
+      "gender": 3,
+      "skills": [
+        {
+          "id": "101",
+          "name": "HTML",
+          "disable": false,
+          "checked": true
+        },
+        {
+          "id": "102",
+          "name": "SCSS",
+          "disable": false,
+          "checked": true
+        },
+        {
+          "id": "103",
+          "name": "Angular",
+          "disable": false,
+          "checked": true
+        }
+      ],
+      "accept": true,
+      "id": 10
+    },
+    {
+      "name": "Ravi",
+      "country": {
+        "id": 1,
+        "name": "India",
+        "disable": false
+      },
+      "hobbies": [
+        {
+          "id": 1,
+          "name": "Cricket",
+          "disable": false,
+          "isSelected": true
+        }
+      ],
+      "DOB": {
+        "date": "08/01/2026",
+        "time": "03:08 AM",
+        "meridiem": "AM"
+      },
+      "gender": 1,
+      "skills": null,
+      "accept": null,
+      "id": 11
+    },
+    {
+      "name": "saurabh",
+      "country": {
+        "id": 1,
+        "name": "India",
+        "disable": false
+      },
+      "hobbies": [
+        {
+          "id": 2,
+          "name": "Badminton",
+          "disable": false,
+          "isSelected": true
+        },
+        {
+          "id": 1,
+          "name": "Cricket",
+          "disable": false,
+          "isSelected": true
+        }
+      ],
+      "DOB": {
+        "date": "08/10/2026",
+        "time": "01:19 AM",
+        "meridiem": "AM"
+      },
+      "gender": 1,
+      "skills": [
+        {
+          "id": "101",
+          "name": "HTML",
+          "disable": false,
+          "checked": true
+        },
+        {
+          "id": "102",
+          "name": "SCSS",
+          "disable": false,
+          "checked": true
+        },
+        {
+          "id": "103",
+          "name": "Angular",
+          "disable": false,
+          "checked": false
+        }
+      ],
+      "accept": true,
+      "id": 12
+    },
+    {
+      "name": "sudhir",
+      "country": {
+        "id": 1,
+        "name": "India",
+        "disable": false
+      },
+      "hobbies": [
+        {
+          "id": 1,
+          "name": "Cricket",
+          "disable": false,
+          "isSelected": true
+        },
+        {
+          "id": 2,
+          "name": "Badminton",
+          "disable": false,
+          "isSelected": true
+        },
+        {
+          "id": 3,
+          "name": "Table Tenis",
+          "disable": false,
+          "isSelected": true
+        },
+        {
+          "id": 4,
+          "name": "Football",
+          "disable": false,
+          "isSelected": true
+        }
+      ],
+      "DOB": {
+        "date": "08/09/2026",
+        "time": "01:00 AM",
+        "meridiem": "AM"
+      },
+      "gender": 1,
+      "skills": [
+        {
+          "id": "101",
+          "name": "HTML",
+          "disable": false,
+          "checked": false
+        },
+        {
+          "id": "102",
+          "name": "SCSS",
+          "disable": false,
+          "checked": false
+        },
+        {
+          "id": "103",
+          "name": "Angular",
+          "disable": false,
+          "checked": true
+        }
+      ],
+      "accept": true,
+      "id": 13
+    },
+    {
+      "id": 14,
+      "name": "Ashutosh",
+      "country": {
+        "id": 1,
+        "name": "India",
+        "disable": false
+      },
+      "hobbies": [
+        {
+          "id": 1,
+          "name": "Cricket",
+          "disable": false,
+          "isSelected": true
+        },
+        {
+          "id": 2,
+          "name": "Badminton",
+          "disable": false,
+          "isSelected": true
+        }
+      ],
+      "DOB": {
+        "date": "04/07/2026",
+        "time": "10:00 PM",
+        "meridiem": "PM"
+      },
+      "gender": 1,
+      "skills": [],
+      "accept": false
+    },
+    {
+      "id": 15,
+      "name": "s",
+      "country": {
+        "id": 1,
+        "name": "India",
+        "disable": false
+      },
+      "hobbies": [
+        {
+          "id": 1,
+          "name": "Cricket",
+          "disable": false,
+          "isSelected": true
+        },
+        {
+          "id": 2,
+          "name": "Badminton",
+          "disable": false,
+          "isSelected": true
+        },
+        {
+          "id": 3,
+          "name": "Table Tenis",
+          "disable": false,
+          "isSelected": true
+        },
+        {
+          "id": 4,
+          "name": "Football",
+          "disable": false,
+          "isSelected": true
+        }
+      ],
+      "DOB": {
+        "date": "05/04/2026",
+        "time": "01:00 AM",
+        "meridiem": "AM"
+      },
+      "gender": 1,
+      "skills": [
+        {
+          "id": "101",
+          "name": "HTML",
+          "disable": false,
+          "checked": true
+        },
+        {
+          "id": "102",
+          "name": "SCSS",
+          "disable": false,
+          "checked": false
+        },
+        {
+          "id": "103",
+          "name": "Angular",
+          "disable": false,
+          "checked": false
+        }
+      ],
+      "accept": false
+    },
+    {
+      "id": 16,
+      "name": "dhirendra",
+      "country": {
+        "id": 1,
+        "name": "India",
+        "disable": false
+      },
+      "hobbies": [
+        {
+          "id": 1,
+          "name": "Cricket",
+          "disable": false,
+          "isSelected": true
+        },
+        {
+          "id": 2,
+          "name": "Badminton",
+          "disable": false,
+          "isSelected": true
+        },
+        {
+          "id": 3,
+          "name": "Table Tenis",
+          "disable": false,
+          "isSelected": true
+        },
+        {
+          "id": 4,
+          "name": "Football",
+          "disable": false,
+          "isSelected": true
+        }
+      ],
+      "DOB": "",
+      "gender": 1,
+      "skills": [
+        {
+          "id": "101",
+          "name": "HTML",
+          "disable": false,
+          "checked": false
+        },
+        {
+          "id": "102",
+          "name": "SCSS",
+          "disable": false,
+          "checked": false
+        },
+        {
+          "id": "103",
+          "name": "Angular",
+          "disable": false,
+          "checked": true
+        }
+      ],
+      "accept": true
+    },
+    {
+      "id": 17,
+      "name": "chandan",
+      "country": {
+        "id": 2,
+        "name": "South Africa",
+        "disable": false
+      },
+      "hobbies": [
+        {
+          "id": 3,
+          "name": "Table Tenis",
+          "disable": false,
+          "isSelected": true
+        },
+        {
+          "id": 1,
+          "name": "Cricket",
+          "disable": false,
+          "isSelected": true
+        }
+      ],
+      "DOB": {
+        "date": "08/02/2026",
+        "time": "10:00 AM",
+        "meridiem": "AM"
+      },
+      "gender": 1,
+      "skills": [
+        {
+          "id": "101",
+          "name": "HTML",
+          "disable": false,
+          "checked": true
+        },
+        {
+          "id": "102",
+          "name": "SCSS",
+          "disable": false,
+          "checked": true
+        },
+        {
+          "id": "103",
+          "name": "Angular",
+          "disable": false,
+          "checked": true
+        }
+      ],
+      "accept": false
+    }
+  ]
+}

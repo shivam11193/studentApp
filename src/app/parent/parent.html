@@ -1,0 +1,34 @@
+<p>parent works!</p>
+
+<app-child [name]="studentName"></app-child>
+
+<h2>I am parent component</h2>
+<h4 class="sm-b-16">My name is {{ userName() }}</h4>
+<br /><br />
+
+<div class="parent">
+  <app-child (messageEvent)="recieveMessage($event)"></app-child>
+  <p>
+    Message: <span [ngClass]="{ active: isActive }">{{ message }}</span>
+  </p>
+  <br /><br />
+</div>
+<!-- <app-child [username]="userName()"></app-child> -->
+<h3>Selected User is :{{ selectUserName() }}</h3>
+<input
+  type="text"
+  class="sm-b-8 sp-4"
+  (input)="newUser.set($event.target.value)"
+  placeholder="Enter Name"
+/>
+<button (click)="addNewUser()" class="cats-btn primary-btn">Add New User</button>
+
+@for (user of users(); track user) {
+  <app-child
+    [userList]="user"
+    (selectedUser)="selectedUser($event)"
+    (deleteUser)="deleteUser($event)"
+    (message)="getMessage($event)"
+    ;
+  ></app-child>
+}

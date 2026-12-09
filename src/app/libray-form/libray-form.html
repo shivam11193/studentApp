@@ -1,0 +1,213 @@
+<form [formGroup]="libForm" (ngSubmit)="submit()">
+  <div class="form-container">
+    <h2>Library Form</h2>
+
+    <!-- Name(input) -->
+    <div class="form-group">
+      <label for="name">Full Name</label>
+      <cats-ui-input [inputConfig]="inputConfig" formControlName="name" required> </cats-ui-input>
+      <!-- <input type="text" id="name" placeholder="Enter your name" /> -->
+    </div>
+
+    <!-- Single select -->
+    <div class="form-group">
+      <label for="country">Country</label>
+      <cats-ui-single-select
+        formControlName="country"
+        [optionList]="options"
+        [singleSelectConfig]="singleConfig"
+        [parentNativeElement]="'parent'"
+        (onSelection)="onSelection($event)"
+      >
+      </cats-ui-single-select>
+      <!-- <select id="country">
+        <option value="">Select Country</option>
+        <option>India</option>
+        <option>USA</option>
+        <option>Canada</option>
+        <option>Australia</option>
+      </select> -->
+    </div>
+
+    <!-- Hobbies (Multiselect select) -->
+    <div class="form-group">
+      <label for="country">Hobbies</label>
+      <cats-ui-multi-select
+        formControlName="hobbies"
+        [optionList]="optionsMulti"
+        [multiSelectConfig]="multiSelectConfig"
+        (onSelection)="onSelectionMulti($event)"
+      >
+      </cats-ui-multi-select>
+    </div>
+
+    <!-- DOB (Datetime picker) -->
+    <div class="form-group">
+      <label for="country">Date of Birth</label>
+      <cats-ui-custom-date-picker
+        formControlName="DOB"
+        [config]="{ mode: 'single', time: true, parentDateFormat: 'MM/dd/yyyy' }"
+        (applied)="displayData($event)"
+      >
+      </cats-ui-custom-date-picker>
+    </div>
+
+    <!-- Gender (Radio button) -->
+    <div class="form-group">
+      <label>Gender</label>
+      <cats-ui-radio-button
+        formControlName="gender"
+        [config]="radioConfig"
+        [optionList]="radioOptions"
+        (selectionChange)="onRadio($event)"
+      >
+      </cats-ui-radio-button>
+      <!-- <div class="radio-group">
+        <label>
+          <input type="radio" name="gender" value="Male" />
+          Male
+        </label>
+
+        <label>
+          <input type="radio" name="gender" value="Female" />
+          Female
+        </label>
+
+        <label>
+          <input type="radio" name="gender" value="Other" />
+          Other
+        </label>
+      </div> -->
+    </div>
+
+    <!-- Skills (checkbox) -->
+    <div class="form-group">
+      <label>Skills</label>
+      <!-- <div class="checkbox-group">
+        <label>
+          <input type="checkbox" />
+          HTML
+        </label>
+
+        <label>
+          <input type="checkbox" />
+          CSS
+        </label>
+
+        <label>
+          <input type="checkbox" />
+          JavaScript
+        </label>
+
+        <label>
+          <input type="checkbox" />
+          Angular
+        </label>
+      </div> -->
+      <cats-ui-checkbox-button
+        formControlName="skills"
+        [checkBoxConfig]="checkBoxConfig"
+        [optionList]="taskOptions"
+        (onCheckBoxSelection)="checkBox($event)"
+      >
+      </cats-ui-checkbox-button>
+    </div>
+
+    <!-- Terms (Toggle) -->
+    <div class="form-group">
+      <label>I Accept T&C</label>
+      <cats-ui-toogle-button
+        formControlName="accept"
+        [toggleConfig]="toggleConfig"
+        (onToggled)="onToggled($event)"
+      >
+      </cats-ui-toogle-button>
+    </div>
+
+    <!-- Submit -->
+    <!-- <button type="submit">Submit</button> -->
+    <button type="submit">
+      {{ libForm.get('id')?.value === 0 ? 'Create' : 'Update' }}
+    </button>
+  </div>
+</form>
+
+<table style="display: none">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Name</th>
+      <th>Gender</th>
+      <th>DOB</th>
+      <th>Hobbies</th>
+      <th>Country</th>
+      <th>Skills</th>
+      <th>Accept T&C</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (student of students; track student.id) {
+      <tr>
+        <td>{{ student.id }}</td>
+        <td>{{ student.name }}</td>
+        <!-- <td>{{ student.gender == 1 ? 'Male' : 'Female' }}</td> -->
+        <td>{{ student.gender }}</td>
+        <td>{{ student.DOB?.date }} {{ student.DOB?.time }}</td>
+        <!-- <td>{{ student.hobbies }}</td> -->
+        <td>
+          @for (hobby of student.hobbies; track $index) {
+            <ul>
+              <li>{{ hobby.name }}</li>
+            </ul>
+          }
+        </td>
+
+        <td>{{ student.country?.name }}</td>
+        <td>
+          @for (skill of student.skills; track $index) {
+            {{ skill.name }},
+          }
+        </td>
+        <td>{{ student.accept }}</td>
+      </tr>
+    }
+  </tbody>
+</table>
+id:
+{{ editId }}
+<div class="data_table">
+  <!-- <cats-data-grid
+    [rowData]="rowData"
+    [colDefs]="colDefs"
+    [totalRecords]="totalRecords"
+    [paginationRequired]="true"
+    [sortingRequired]="true"
+    [filterRequired]="true"
+    [checkBoxSelection]="true"
+    [checkboxSelectionType]="'multiple'"
+    [settingsRequired]="true"
+    [threeDotsMenuRequired]="true"
+    [pageSizeList]="[10, 20, 50]"
+    [pageNumber]="pageNumber"
+    [pageSize]="pageSize"
+    [rowId]="'id'"
+    (onPaginationChange)="onPaginationChange($event)"
+    (onCheckboxSelection)="onCheckboxSelection($event)"
+    (onRowClicked)="onRowClicked($event)"
+    (onCellClicked)="onCellClicked($event)"
+    (onCellEdit)="onCellEdit($event)"
+    (onColConfigChange)="onColConfigChange($event)"
+  ></cats-data-grid> -->
+  <cats-data-grid
+    [rowData]="students"
+    [colDefs]="colDefs"
+    [sortingRequired]="true"
+    [checkBoxSelection]="true"
+    (onCheckboxSelection)="onCheckboxSelection($event)"
+    (onRowClicked)="onRowClicked($event)"
+    (onCellClicked)="onCellClicked($event)"
+    (onCellEdit)="onCellEdit($event)"
+    (onPaginationChange)="onPaginationChange($event)"
+    (onColConfigChange)="onColConfigChange($event)"
+  ></cats-data-grid>
+</div>

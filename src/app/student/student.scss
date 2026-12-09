@@ -1,0 +1,322 @@
+/* ===========================
+   Global
+=========================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+:host {
+  display: block;
+  background: #f4f7fb;
+  min-height: 100vh;
+  padding: 30px;
+}
+
+.container {
+  max-width: 1200px;
+  margin: auto;
+}
+
+/* ===========================
+   Cards
+=========================== */
+
+.form-card,
+.table-card {
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+  padding: 30px;
+  margin-bottom: 30px;
+}
+
+.card-header {
+  margin-bottom: 25px;
+}
+
+.card-header h2 {
+  font-size: 28px;
+  color: #1e293b;
+  margin-bottom: 5px;
+}
+
+.card-header p {
+  color: #6b7280;
+  font-size: 14px;
+}
+
+/* ===========================
+   Form Layout
+=========================== */
+
+.row {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.form-group {
+  flex: 1;
+}
+
+.full-width {
+  width: 100%;
+}
+
+/* ===========================
+   Labels
+=========================== */
+
+label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #374151;
+}
+
+label span {
+  color: red;
+  font-size: 16px;
+}
+
+/* ===========================
+   Inputs
+=========================== */
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 15px;
+  transition: 0.3s;
+  background: #fff;
+}
+
+textarea {
+  resize: vertical;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 8px rgba(37, 99, 235, 0.2);
+}
+
+/* ===========================
+   Validation
+=========================== */
+
+small {
+  display: block;
+  margin-top: 6px;
+  color: #dc2626;
+  font-size: 13px;
+}
+
+.red {
+  border: 1px solid #dc2626 !important;
+}
+
+/* ===========================
+   Radio
+=========================== */
+
+.radio-group {
+  display: flex;
+  gap: 25px;
+  margin-top: 10px;
+}
+
+.radio-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: normal;
+  cursor: pointer;
+}
+
+.radio-option input {
+  width: auto;
+}
+
+/* ===========================
+   Address
+=========================== */
+
+.address-box {
+  margin-top: 25px;
+  border: 1px solid #dbeafe;
+  background: #f8fbff;
+  border-radius: 10px;
+  padding: 20px;
+}
+
+.address-box h3 {
+  color: #2563eb;
+  margin-bottom: 18px;
+}
+
+/* ===========================
+   Checkbox
+=========================== */
+
+.agree {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.agree input {
+  width: auto;
+}
+
+.agree label {
+  margin: 0;
+  font-weight: normal;
+}
+
+/* ===========================
+   Button
+=========================== */
+
+.button-group {
+  margin-top: 25px;
+  text-align: center;
+}
+
+.submit-btn {
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 35px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.submit-btn:hover:not(:disabled) {
+  background: #1d4ed8;
+}
+
+.submit-btn:disabled {
+  background: #94a3b8;
+  cursor: not-allowed;
+}
+
+/* ===========================
+   Table
+=========================== */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+thead {
+  background: #2563eb;
+  color: white;
+}
+
+th,
+td {
+  padding: 14px;
+  text-align: center;
+  border: 1px solid #e5e7eb;
+}
+
+tbody tr:nth-child(even) {
+  background: #f8fafc;
+}
+
+tbody tr:hover {
+  background: #eef4ff;
+}
+
+/* ===========================
+   Action Buttons
+=========================== */
+
+.action-column {
+  white-space: nowrap;
+}
+
+.edit,
+.delete {
+  border: none;
+  border-radius: 6px;
+  padding: 8px 14px;
+  cursor: pointer;
+  color: white;
+  transition: 0.3s;
+}
+
+.edit {
+  background: #16a34a;
+  margin-right: 8px;
+}
+
+.edit:hover {
+  background: #15803d;
+}
+
+.delete {
+  background: #dc2626;
+}
+
+.delete:hover {
+  background: #b91c1c;
+}
+
+/* ===========================
+   Responsive
+=========================== */
+
+@media (max-width: 768px) {
+  :host {
+    padding: 15px;
+  }
+
+  .row {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .form-card,
+  .table-card {
+    padding: 20px;
+  }
+
+  .card-header h2 {
+    font-size: 22px;
+  }
+
+  table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  .radio-group {
+    flex-direction: column;
+    gap: 10px;
+  }
+}
+
+.mobile {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}

@@ -1,0 +1,13 @@
+.active {
+  display: inline-block;
+  width: auto;
+  height: auto;
+  background-color: green;
+  border-radius: 5px;
+  padding: 4px;
+  color: #ffffff !important;
+}
+
+.parent {
+  border: 1px solid red;
+}
